@@ -1,10 +1,11 @@
-const VERSION = 'itemvault-v7';
+const VERSION = 'itemvault-v8';
 const SHELL = [
   './',
   'index.html',
   'manifest.webmanifest',
   'css/app.css',
   'js/app.js',
+  'js/liquid.js',
   'js/model.js',
   'js/parser.js',
   'js/store.js',

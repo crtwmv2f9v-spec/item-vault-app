@@ -11,6 +11,7 @@ import {
 } from './model.js';
 import { parseQuickText } from './parser.js';
 import { VaultStore } from './store.js';
+import { initLiquidGlass } from './liquid.js';
 import {
   ICONS,
   esc,
@@ -795,4 +796,5 @@ store.subscribe(() => {
   render();
 });
 parseHash();
+initLiquidGlass();
 store.init();

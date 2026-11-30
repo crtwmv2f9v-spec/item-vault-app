@@ -1217,6 +1217,172 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .toast-act:hover { opacity: 1; background: rgba(255, 255, 255, 0.26); }
 
+/* ---------- Optical Liquid Glass Water-Droplet Lenses & Metaball Coalescence ---------- */
+.tabbar-inner, .dom-row, .subcat-row, .space-row, .seg-tabs, .theme-seg, .spot-list {
+  position: relative;
+  isolation: isolate;
+}
+.lg-managed > :not(.lg-layer) { position: relative; z-index: 2; }
+.lg-managed > .tab-btn.active,
+.lg-managed > .dom-chip.active,
+.lg-managed > .sub-chip.active,
+.lg-managed > .filter-chip.active,
+.lg-managed > button.active,
+.lg-managed > .theme-opt.active,
+.lg-managed > .spot-btn.active {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+/* Hydrostatic water-droplet press squish (widens slightly as it compresses) */
+.tab-btn:active, .dom-chip:active, .sub-chip:active, .filter-chip:active, .seg-tabs button:active, .theme-opt:active,
+.btn-add:active, .btn-primary:active, .btn-chip:active, .btn-danger:active, .calm-pill:not(.is-ok):active, .sync-pill:not(.demo):active {
+  transform: scale(1.035, 0.94);
+}
+.icon-btn:active { transform: scale(1.06, 0.92); }
+
+.lg-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+.lg-goo-wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  display: none;
+  pointer-events: none;
+  will-change: opacity;
+}
+.lg-goo-stage {
+  position: relative;
+  overflow: visible;
+  pointer-events: none;
+}
+.lg-goo-sm { filter: url(#lg-goo-sm); }
+.lg-goo-md { filter: url(#lg-goo-md); }
+.lg-blob {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform, width, height, border-radius;
+}
+.lg-ripple {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  border: 1.5px solid color-mix(in srgb, var(--lg-tint, var(--accent)) 54%, rgba(255, 255, 255, 0.80));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--lg-tint, var(--accent)) 32%, transparent);
+  will-change: transform, opacity;
+}
+.lg-lens {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  transform-origin: center center;
+  will-change: transform, width, height;
+}
+.lg-lens::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 1px;
+  height: 46%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.20) 52%, transparent 100%);
+  pointer-events: none;
+}
+.lg-lens::after {
+  content: "";
+  position: absolute;
+  inset: -20% -40%;
+  background: linear-gradient(108deg, transparent 34%, rgba(255, 255, 255, 0.78) 49%, rgba(255, 255, 255, 0.14) 57%, transparent 66%);
+  transform: translate3d(-115%, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+.lg-lens.is-fusing::after {
+  animation: lgCausticSweep 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes lgCausticSweep {
+  0% { opacity: 0.92; transform: translate3d(-110%, 0, 0); }
+  55% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate3d(115%, 0, 0); }
+}
+
+.lg-lens-crystal {
+  background:
+    radial-gradient(115% 85% at 28% 10%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.42) 48%, transparent 74%),
+    linear-gradient(172deg, rgba(255, 255, 255, 0.94) 0%, color-mix(in srgb, var(--lg-tint, var(--accent)) 12%, rgba(238, 246, 255, 0.78)) 58%, color-mix(in srgb, var(--lg-tint, var(--accent)) 20%, rgba(226, 240, 255, 0.86)) 100%);
+  border: 1px solid color-mix(in srgb, var(--lg-tint, var(--accent)) 30%, rgba(255, 255, 255, 0.96));
+  box-shadow:
+    inset 0 1.5px 0.5px rgba(255, 255, 255, 1),
+    inset 1px 0 0 rgba(255, 255, 255, 0.65),
+    inset 0 -2px 5px color-mix(in srgb, var(--lg-tint, var(--accent)) 18%, transparent),
+    0 6px 18px -4px color-mix(in srgb, var(--lg-tint, var(--accent)) 32%, rgba(15, 28, 66, 0.14)),
+    0 2px 4px rgba(15, 28, 66, 0.06);
+}
+.lg-lens-domain {
+  background:
+    radial-gradient(115% 85% at 28% 12%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.30) 48%, transparent 74%),
+    linear-gradient(168deg, color-mix(in srgb, var(--lg-tint, var(--accent)) 18%, rgba(255, 255, 255, 0.84)) 0%, color-mix(in srgb, var(--lg-tint, var(--accent)) 22%, rgba(246, 250, 255, 0.74)) 58%, color-mix(in srgb, var(--lg-tint, var(--accent)) 30%, rgba(236, 244, 255, 0.82)) 100%);
+  border: 1px solid color-mix(in srgb, var(--lg-tint, var(--accent)) 62%, rgba(255, 255, 255, 0.82));
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -2px 6px color-mix(in srgb, var(--lg-tint, var(--accent)) 26%, transparent),
+    0 7px 20px -5px color-mix(in srgb, var(--lg-tint, var(--accent)) 46%, transparent);
+}
+
+html[data-theme="dark"] .lg-lens-crystal,
+html[data-theme="dark"] .lg-lens-domain {
+  background:
+    radial-gradient(115% 85% at 28% 12%, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.06) 50%, transparent 74%),
+    linear-gradient(172deg, color-mix(in srgb, var(--lg-tint, var(--accent)) 24%, rgba(255, 255, 255, 0.16)) 0%, color-mix(in srgb, var(--lg-tint, var(--accent)) 26%, rgba(22, 32, 54, 0.74)) 58%, color-mix(in srgb, var(--lg-tint, var(--accent)) 38%, rgba(16, 25, 46, 0.84)) 100%);
+  border-color: color-mix(in srgb, var(--lg-tint, var(--accent)) 48%, rgba(255, 255, 255, 0.28));
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+    inset 1px 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 -2px 6px color-mix(in srgb, var(--lg-tint, var(--accent)) 32%, transparent),
+    0 8px 22px -4px color-mix(in srgb, var(--lg-tint, var(--accent)) 42%, rgba(0, 0, 0, 0.56));
+}
+html[data-theme="dark"] .lg-lens::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.07) 52%, transparent 100%);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] .lg-lens-crystal,
+  html[data-theme="system"] .lg-lens-domain {
+    background:
+      radial-gradient(115% 85% at 28% 12%, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.06) 50%, transparent 74%),
+      linear-gradient(172deg, color-mix(in srgb, var(--lg-tint, var(--accent)) 24%, rgba(255, 255, 255, 0.16)) 0%, color-mix(in srgb, var(--lg-tint, var(--accent)) 26%, rgba(22, 32, 54, 0.74)) 58%, color-mix(in srgb, var(--lg-tint, var(--accent)) 38%, rgba(16, 25, 46, 0.84)) 100%);
+    border-color: color-mix(in srgb, var(--lg-tint, var(--accent)) 48%, rgba(255, 255, 255, 0.28));
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+      inset 1px 0 0 rgba(255, 255, 255, 0.14),
+      inset 0 -2px 6px color-mix(in srgb, var(--lg-tint, var(--accent)) 32%, transparent),
+      0 8px 22px -4px color-mix(in srgb, var(--lg-tint, var(--accent)) 42%, rgba(0, 0, 0, 0.56));
+  }
+  html[data-theme="system"] .lg-lens::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.07) 52%, transparent 100%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .lg-goo-wrap, .lg-ripple { display: none !important; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
